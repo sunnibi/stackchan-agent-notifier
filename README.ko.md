@@ -10,7 +10,7 @@ Grok Build가 작업 중인지, 끝났는지, 확인이 필요한지 책상 위 
   서보가 없어도 `cores3-screen` 빌드로 화면 알림을 사용할 수 있습니다.
 - 빌드: 가상환경에 `platformio==6.1.18`을 설치하고 `pio test -e native`,
   `pio run -e cores3`를 실행합니다. 굽기는 직접 선택하는 별도 단계입니다.
-- 설정: 기기 화면의 AP 이름·암호로 접속해 Wi-Fi를 입력합니다. 기기에서 생성한
+- 설정: 기기 화면의 Wi-Fi QR을 폰 카메라로 찍거나 16자리 숫자 암호로 AP에 접속해 Wi-Fi를 입력합니다. 기기에서 생성한
   토큰은 화면에 한 번만 표시됩니다. 저장 후 화면을 터치해 숨깁니다.
 - 짝짓기: `/ABSOLUTE/PATH/host/stackchan-notify pair`에서 앞부분을 실제 절대 경로로 바꿉니다.
   설정은 `~/.config/stackchan-agent-notifier/config.toml`에 소유자 전용 600으로 저장합니다.

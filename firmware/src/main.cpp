@@ -46,6 +46,18 @@ String random_hex() {
     return value;
 }
 
+// Easy to type on a phone keypad: unbiased decimal digits from the hardware RNG.
+String random_digits(std::size_t count) {
+    String value;
+    value.reserve(count);
+    while (value.length() < count) {
+        uint8_t byte = 0;
+        esp_fill_random(&byte, 1);
+        if (byte < 250) value += static_cast<char>('0' + byte % 10);
+    }
+    return value;
+}
+
 void screen_message(const String& message) {
     M5.Display.fillScreen(TFT_BLACK);
     M5.Display.setCursor(8, 8);
@@ -131,14 +143,24 @@ bool reset_credentials() {
 }
 
 void setup_screen() {
-    String text = "Join " + ap_name + "\nAP password: " + ap_password;
+    // Show the digits in groups of four for typing; the password has no spaces.
+    String grouped;
+    for (std::size_t i = 0; i < ap_password.length(); i += 4) {
+        if (i) grouped += ' ';
+        grouped += ap_password.substring(i, i + 4);
+    }
+    String text = "Join " + ap_name + "\nAP password: " + grouped;
     text += "\nOpen http://" + WiFi.softAPIP().toString();
     if (token_visible) {
         text += "\n\nPairing token (shown once):\n";
         text += String(token.substr(0, 32).c_str()) + "\n" + token.substr(32).c_str();
         text += "\n\nSave token, then touch to hide.";
-    } else text += "\n\nEnter Wi-Fi in the setup page.";
+    } else text += "\n\nScan the code with a phone camera,\nthen enter Wi-Fi in the setup page.";
     screen_message(text);
+    if (!token_visible) {
+        // Standard Wi-Fi QR payload; the name and digits need no escaping.
+        M5.Display.qrcode("WIFI:T:WPA;S:" + ap_name + ";P:" + ap_password + ";;", 100, 100, 120);
+    }
 }
 
 esp_err_t reply(httpd_req_t* request, const char* status, const std::string& body,
@@ -338,7 +360,7 @@ void setup() {
         char suffix[5];
         snprintf(suffix, sizeof(suffix), "%04x", static_cast<unsigned>(ESP.getEfuseMac() & 0xffff));
         ap_name = String("StackChan-") + suffix;
-        ap_password = random_hex<6>();
+        ap_password = random_digits(16);  // ~53 bits; the QR code avoids typing
         WiFi.softAP(ap_name.c_str(), ap_password.c_str());
         dns.start(53, "*", WiFi.softAPIP());
         setup_screen();

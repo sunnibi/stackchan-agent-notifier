@@ -36,12 +36,15 @@ small, slow moves; the physical calibration must be checked before routine use.
 
 ## Pair
 
-1. On first boot, join the device's `StackChan-XXXX` AP using the AP password on
-   its screen. Open its captive Wi-Fi page, or the HTTP address shown there.
+1. On first boot, join the device's `StackChan-XXXX` AP: scan the Wi-Fi QR code
+   on its screen with a phone camera, or type the 16-digit AP password shown in
+   groups of four. Open its captive Wi-Fi page, or the HTTP address shown there.
+   The QR code appears once the pairing token is hidden (step 2).
 2. Save the **one-time pairing token** from the device screen privately. It is
    generated on the device, stored in NVS and never returned through HTTP.
    Touch to hide it, enter Wi-Fi credentials in the captive page, then rejoin
    the same LAN as the device. The host will use `stackchan.local`.
+   If you miss the token, hold the screen for 5 seconds at boot to reset.
 3. Use the absolute executable path to pair. Replace `/ABSOLUTE/PATH` with
    this checkout's location:
 
