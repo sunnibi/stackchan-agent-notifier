@@ -1,0 +1,2 @@
+# Merge at the top level of your existing config.toml; replace the example path.
+notify = ["python3", "/path/to/stackchan-agent-notifier/hooks/codex_notify.py"]

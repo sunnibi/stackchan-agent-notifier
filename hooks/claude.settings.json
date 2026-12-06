@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "/ABSOLUTE/PATH/host/stackchan-notify --source claude --state working --title 'Working'", "timeout": 2}]}],
+    "Stop": [{"hooks": [{"type": "command", "command": "/ABSOLUTE/PATH/host/stackchan-notify --source claude --state done --title 'Turn complete'", "timeout": 2}]}],
+    "Notification": [{"hooks": [{"type": "command", "command": "/ABSOLUTE/PATH/host/stackchan-notify --source claude --state needs_input --title 'Check Claude'", "timeout": 2}]}]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "/ABSOLUTE/PATH/host/stackchan-notify --source grok --state working --title 'Working'", "timeout": 2}]}],
+    "Stop": [{"hooks": [{"type": "command", "command": "/ABSOLUTE/PATH/host/stackchan-notify --source grok --state done --title 'Turn complete'", "timeout": 2}]}],
+    "Notification": [{"hooks": [{"type": "command", "command": "/ABSOLUTE/PATH/host/stackchan-notify --source grok --state needs_input --title 'Check Grok'", "timeout": 2}]}],
+    "StopFailure": [{"hooks": [{"type": "command", "command": "/ABSOLUTE/PATH/host/stackchan-notify --source grok --state error --title 'Turn failed'", "timeout": 2}]}]
+  }
+}

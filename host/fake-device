@@ -1,0 +1,4 @@
+#!/usr/bin/env python3
+from stackchan_notifier.fake_device import main
+
+raise SystemExit(main())
